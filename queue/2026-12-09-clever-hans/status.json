@@ -1,6 +1,10 @@
 {
  "youtube": {
-  "ok": false,
-  "error": "<HttpError 403 when requesting None returned \"YouTube Data API v3 has not been used in project 1085660672628 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtube.googleapis.com/overview?project=1085660672628 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.\". Details: \"[{'message': 'YouTube Data API v3 has not been used in project 1085660672628 before or it is disabled. Enable i"
+  "ok": true,
+  "id": "r7bLNymgJIg",
+  "url": "https://youtube.com/shorts/r7bLNymgJIg",
+  "privacy": "public",
+  "thumbnail": "skipped: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=r7bLNymgJIg&alt=json&uploadType=media returned \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\". Details: \"[{'message': \"The authenticated user ",
+  "captions": "added"
  }
 }
