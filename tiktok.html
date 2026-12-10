@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connect TikTok - Shorts Uploader</title></head>
+<body style="font-family:sans-serif;max-width:600px;margin:30px auto;padding:0 16px;line-height:1.5">
+<h1>Connect TikTok</h1>
+<div id="start">
+  <p>Paste your TikTok app's <b>Client key</b>, then tap the button and sign in with your TikTok account.</p>
+  <input id="key" placeholder="Client key" style="width:100%;padding:10px;font-size:16px;box-sizing:border-box">
+  <p><button id="go" style="padding:12px 18px;font-size:16px">Sign in with TikTok</button></p>
+</div>
+<div id="done" hidden>
+  <p>Signed in. Copy this code, then run the <b>Connect TikTok</b> workflow in GitHub Actions and paste it in. It expires in a few minutes.</p>
+  <textarea id="code" readonly style="width:100%;height:110px;font-size:14px;box-sizing:border-box"></textarea>
+  <p><button id="copy" style="padding:12px 18px;font-size:16px">Copy code</button>
+  <a id="run" style="margin-left:12px">Open the workflow</a></p>
+</div>
+<p id="err" style="color:#b00"></p>
+<script>
+const redirect = location.origin + location.pathname;
+const repo = location.hostname.split(".")[0] + "/" + location.pathname.split("/")[1];
+const q = new URLSearchParams(location.search);
+if (q.get("code")) {
+  document.getElementById("start").hidden = true; document.getElementById("done").hidden = false;
+  document.getElementById("code").value = q.get("code");
+  document.getElementById("run").href = "https://github.com/" + repo + "/actions/workflows/connect-tiktok.yml";
+} else if (q.get("error")) {
+  document.getElementById("err").textContent = "TikTok said: " + q.get("error") + " " + (q.get("error_description") || "");
+}
+document.getElementById("go").onclick = () => {
+  const key = document.getElementById("key").value.trim();
+  if (!key) return;
+  const p = new URLSearchParams({client_key: key, scope: "user.info.basic,video.publish,video.upload",
+    response_type: "code", redirect_uri: redirect, state: Math.random().toString(36).slice(2)});
+  location.href = "https://www.tiktok.com/v2/auth/authorize/?" + p;
+};
+document.getElementById("copy").onclick = () => {
+  const t = document.getElementById("code"); t.select(); navigator.clipboard?.writeText(t.value);
+  document.getElementById("copy").textContent = "Copied";
+};
+</script>
+</body></html>

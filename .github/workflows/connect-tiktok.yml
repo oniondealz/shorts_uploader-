@@ -1,0 +1,48 @@
+name: Connect TikTok
+# Run this once after signing in on the tiktok.html page. It turns the one-time code
+# into a TikTok login and saves it as the TIKTOK_REFRESH_TOKEN secret (needs GH_PAT).
+on:
+  workflow_dispatch:
+    inputs:
+      code:
+        description: "Code shown on the TikTok sign-in page"
+        required: true
+permissions:
+  contents: read
+jobs:
+  connect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Save TikTok login
+        env:
+          CODE: ${{ inputs.code }}
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+          REDIRECT: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/tiktok.html
+          REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'EOF'
+          import json, os, subprocess, sys, urllib.error, urllib.parse, urllib.request
+          for k in ("TIKTOK_CLIENT_KEY", "TIKTOK_CLIENT_SECRET", "GH_TOKEN"):
+              if not os.environ.get(k):
+                  sys.exit(f"Missing secret: {'GH_PAT' if k == 'GH_TOKEN' else k}")
+          body = urllib.parse.urlencode({"client_key": os.environ["TIKTOK_CLIENT_KEY"], "client_secret": os.environ["TIKTOK_CLIENT_SECRET"],
+              "code": os.environ["CODE"].strip(), "grant_type": "authorization_code",
+              "redirect_uri": os.environ["REDIRECT"]}).encode()
+          req = urllib.request.Request("https://open.tiktokapis.com/v2/oauth/token/", data=body,
+                                       headers={"Content-Type": "application/x-www-form-urlencoded"})
+          try: r = json.load(urllib.request.urlopen(req))
+          except urllib.error.HTTPError as e: r = json.load(e)
+          rt = r.get("refresh_token")
+          if not rt:
+              sys.exit(f"TikTok refused the code (codes expire after a few minutes, get a new one): {r.get('error')} {r.get('error_description')}")
+          print(f"::add-mask::{rt}"); print(f"::add-mask::{r.get('access_token')}")
+          print("Signed in. Permissions granted:", r.get("scope"))
+          p = subprocess.run(["gh", "secret", "set", "TIKTOK_REFRESH_TOKEN", "-R", os.environ["REPO"]], input=rt, text=True)
+          sys.exit(p.returncode)
+          EOF
+      - name: Upload queued videos to TikTok
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: gh workflow run upload.yml -R ${{ github.repository }}

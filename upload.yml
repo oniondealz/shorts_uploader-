@@ -3,6 +3,8 @@ on:
   push:
     paths: ["queue/**"]
   workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * *"   # daily: retries failed uploads and keeps the logins fresh
 permissions:
   contents: write
 concurrency: upload-shorts
@@ -22,7 +24,11 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-          TIKTOK_ACCESS_TOKEN: ${{ secrets.TIKTOK_ACCESS_TOKEN }}
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+          TIKTOK_MODE: ${{ vars.TIKTOK_MODE }}
+          GH_PAT: ${{ secrets.GH_PAT }}
           REPO: ${{ github.repository }}
           BRANCH: ${{ github.ref_name }}
         run: python upload.py
@@ -32,4 +38,4 @@ jobs:
           git config user.name "shorts-uploader"
           git config user.email "actions@users.noreply.github.com"
           git add queue/*/status.json 2>/dev/null || true
-          git diff --cached --quiet || (git commit -m "Update upload status" && git push)
+          git diff --cached --quiet || (git commit -m "Update upload status" && git pull --rebase && git push)
