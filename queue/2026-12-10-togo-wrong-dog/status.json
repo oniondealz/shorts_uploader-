@@ -1,0 +1,10 @@
+{
+ "youtube": {
+  "ok": true,
+  "id": "nE-Tu3qwLLc",
+  "url": "https://youtube.com/shorts/nE-Tu3qwLLc",
+  "privacy": "public",
+  "thumbnail": "skipped: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=nE-Tu3qwLLc&alt=json&uploadType=media returned \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\". Details: \"[{'message': \"The authenticated user ",
+  "captions": "added"
+ }
+}
