@@ -17,8 +17,8 @@ TikTok replaces its login now and then, and Instagram's expires after 60 days. T
 
 ## 1. Instagram (account must be Creator or Business)
 1. developers.facebook.com → My Apps → Create app → use case **Other** → type **Business**.
-2. Add the **Instagram** product → **API setup with Instagram login**.
-3. Under *Generate access tokens* → Add account → log in with your Instagram → **Generate token**.
+2. Add the **Instagram** product → **API setup with Unified login** (new apps no longer get "Instagram login"; both work).
+3. Add account → invite your Instagram as a tester → accept it on instagram.com (Settings → Website permissions → Apps and websites → Tester invites) → **Generate token** (shown only once, copy it right away).
 4. Save the token as `IG_ACCESS_TOKEN`, and the number shown next to your account as `IG_USER_ID`.
 5. Run **Actions → Upload shorts → Run workflow**.
 

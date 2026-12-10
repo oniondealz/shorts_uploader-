@@ -53,8 +53,12 @@ def youtube(folder, post):
         except Exception as e: out["captions"] = f"skipped: {e}"[:300]; print("captions:", out["captions"])
     return out
 
-# ---------------- Instagram (Reels, "Instagram API with Instagram Login") ----------------
-IG = "https://graph.instagram.com/v21.0"
+# ---------------- Instagram (Reels) ----------------
+# Older apps ("API setup with Instagram login") get tokens starting with "IG" and use graph.instagram.com.
+# New apps ("API setup with Unified login") get tokens for graph.facebook.com.
+def ig_host():
+    return "graph.instagram.com" if os.environ["IG_ACCESS_TOKEN"].startswith("IG") else "graph.facebook.com"
+IG = None
 _ig_token = None
 
 def ig_token():
@@ -63,6 +67,8 @@ def ig_token():
     if _ig_token: return _ig_token
     import requests
     tok = os.environ["IG_ACCESS_TOKEN"]
+    if ig_host() != "graph.instagram.com":
+        _ig_token = tok; return tok  # Unified login tokens are managed in the Meta App Dashboard
     try:
         r = requests.get("https://graph.instagram.com/refresh_access_token",
                          params={"grant_type": "ig_refresh_token", "access_token": tok}, timeout=30).json()
@@ -76,7 +82,9 @@ def ig_token():
 
 def instagram(folder, post):
     import requests
-    uid, tok = os.environ["IG_USER_ID"], ig_token()
+    global IG
+    IG = f"https://{ig_host()}/v21.0"
+    uid, tok = os.environ["IG_USER_ID"].strip(), ig_token()
     path = os.path.join(folder, "video.mp4"); size = os.path.getsize(path)
     data = {"media_type": "REELS", "upload_type": "resumable", "caption": post["instagram"]["caption"][:2200],
             "share_to_feed": "true", "access_token": tok}
