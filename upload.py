@@ -31,7 +31,9 @@ def youtube(folder, post):
     creds.refresh(Request())
     yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
     p = post["youtube"]
-    body = {"snippet": {"title": p["title"][:100], "description": p["description"][:4900], "tags": p.get("tags", []),
+    from story_tags import build as story_tags
+    title, description, tags = story_tags(p); print("title:", title); print("tags:", ", ".join(tags))
+    body = {"snippet": {"title": title, "description": description, "tags": tags,
                         "categoryId": p.get("categoryId", "27"), "defaultLanguage": "en"},
             "status": {"privacyStatus": p.get("privacy", "public"), "selfDeclaredMadeForKids": False}}
     req = yt.videos().insert(part="snippet,status", body=body,
