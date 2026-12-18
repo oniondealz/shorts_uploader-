@@ -1,0 +1,14 @@
+{
+ "youtube": {
+  "ok": true,
+  "id": "2yDt4sBz30Y",
+  "url": "https://youtube.com/shorts/2yDt4sBz30Y",
+  "privacy": "public",
+  "thumbnail": "skipped: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=2yDt4sBz30Y&alt=json&uploadType=media returned \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\". Details: \"[{'message': \"The authenticated user ",
+  "captions": "added"
+ },
+ "instagram": {
+  "ok": false,
+  "error": "{'error': {'message': 'Invalid OAuth access token - Cannot parse access token', 'type': 'OAuthException', 'code': 190, 'fbtrace_id': 'AjLm75FDihdCDO6dLcTms_5'}}"
+ }
+}
