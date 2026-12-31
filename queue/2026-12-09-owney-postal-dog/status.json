@@ -8,6 +8,6 @@
  },
  "instagram": {
   "ok": false,
-  "error": "{'error': {'message': 'Invalid OAuth access token - Cannot parse access token', 'type': 'OAuthException', 'code': 190, 'fbtrace_id': 'AgLW3tFk1scU67moHH-SAuJ'}}"
+  "error": "{'error': {'message': 'Invalid OAuth access token - Cannot parse access token', 'type': 'OAuthException', 'code': 190, 'fbtrace_id': 'Aj3qJBCjOOlOFEPyhS1gwq5'}}"
  }
 }
